@@ -3,7 +3,7 @@ module simple_comb(
     input logic b1, b2, b3, b4, b5, b6, b7, b8,
     output logic[7:0] disp0, disp1, disp2, disp3, disp4, disp5, disp6, disp7
 );
-    localparam int SLOW_CLK_CYCLES = 100000;
+    localparam int SLOW_CLK_CYCLES = 1000000;
     localparam int CNT_WIDTH = (SLOW_CLK_CYCLES > 1) ? $clog2(SLOW_CLK_CYCLES) : 1;
 
     logic [2:0] s1, s2, s3, s4, s5, s6, s7, s8;
