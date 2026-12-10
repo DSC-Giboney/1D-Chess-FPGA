@@ -56,18 +56,30 @@ module top(
     assign display5 = 8'b0111_1100;; // b
     assign display6 = a?one:zero;
     assign display7 = 8'b0111_0111;; // A
-    assign leds = {0,a,0,b,0,c,0,y};
+    assign leds = 0;
 
     logic a = keys[6];
     logic b = keys[4];
     logic c = keys[2];
     logic y;
 
-    simple_comb simple_comb(
-        .a(a),
-        .b(b),
-        .c(c),
-        .y(y)
+    OneDchess OneDchess(
+        .b1(keys[0]),
+        .b2(keys[1]),
+        .b3(keys[2]),
+        .b4(keys[3]),
+        .b5(keys[4]),
+        .b6(keys[5]),
+        .b7(keys[6]),
+        .b8(keys[7]),
+        .disp0(display0),
+        .disp1(display1),
+        .disp2(display2),
+        .disp3(display3),
+        .disp4(display4),
+        .disp5(display5),
+        .disp6(display6),
+        .disp7(display7)
     );
 
 endmodule
