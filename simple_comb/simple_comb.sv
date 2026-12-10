@@ -1,9 +1,9 @@
-module OneDchess(
+module simple_comb(
     input logic clk, reset,
     input logic b1, b2, b3, b4, b5, b6, b7, b8,
     output logic[7:0] disp0, disp1, disp2, disp3, disp4, disp5, disp6, disp7
 );
-    localparam int SLOW_CLK_CYCLES = 20;
+    localparam int SLOW_CLK_CYCLES = 100000;
     localparam int CNT_WIDTH = (SLOW_CLK_CYCLES > 1) ? $clog2(SLOW_CLK_CYCLES) : 1;
 
     logic [2:0] s1, s2, s3, s4, s5, s6, s7, s8;
@@ -74,7 +74,7 @@ module OneDchess(
         .f1(f1), .f2(f2), .f3(f3), .f4(f4),
         .f5(f5), .f6(f6), .f7(f7), .f8(f8)
     );
-    single_square Display0(
+    single_square #(3'b011) Display0(
         .write_signal(w1),
         .write_enable(e1),
         .flash_enable(f1),
@@ -85,7 +85,7 @@ module OneDchess(
         .display_signal(d0)
     );
 
-    single_square Display1(
+    single_square #(3'b010) Display1(
         .write_signal(w2),
         .write_enable(e2),
         .flash_enable(f2),
@@ -96,7 +96,7 @@ module OneDchess(
         .display_signal(d1)
     );
 
-    single_square Display2(
+    single_square #(3'b001) Display2(
         .write_signal(w3),
         .write_enable(e3),
         .flash_enable(f3),
@@ -107,7 +107,7 @@ module OneDchess(
         .display_signal(d2)
     );
 
-    single_square Display3(
+    single_square #(3'b000) Display3(
         .write_signal(w4),
         .write_enable(e4),
         .flash_enable(f4),
@@ -118,7 +118,7 @@ module OneDchess(
         .display_signal(d3)
     );
 
-    single_square Display4(
+    single_square #(3'b000) Display4(
         .write_signal(w5),
         .write_enable(e5),
         .flash_enable(f5),
@@ -129,7 +129,7 @@ module OneDchess(
         .display_signal(d4)
     );
 
-    single_square Display5(
+    single_square #(3'b101) Display5(
         .write_signal(w6),
         .write_enable(e6),
         .flash_enable(f6),
@@ -140,7 +140,7 @@ module OneDchess(
         .display_signal(d5)
     );
 
-    single_square Display6(
+    single_square #(3'b110) Display6(
         .write_signal(w7),
         .write_enable(e7),
         .flash_enable(f7),
@@ -151,7 +151,7 @@ module OneDchess(
         .display_signal(d6)
     );
 
-    single_square Display7(
+    single_square #(3'b111) Display7(
         .write_signal(w8),
         .write_enable(e8),
         .flash_enable(f8),
@@ -181,9 +181,9 @@ module single_square #(parameter piece_value = 3'b000)(
         );
     always_comb begin
         if (flash_enable && slow_clock) begin
-            display_signal = read_signal;
-        end else begin
             display_signal = 3'b000;
+        end else begin
+            display_signal = read_signal;
         end
     end
 endmodule
@@ -212,42 +212,42 @@ always_ff @(posedge clock or posedge reset) begin
         w1 <= 0; w2 <= 0; w3 <= 0; w4 <= 0; w5 <= 0; w6 <= 0; w7 <= 0; w8 <= 0;
 
         if (~search_mode) begin // If not in search mode, check if any buttons are pressed
-            if (b1 && s1 != 0 && s1 != 3'b100) begin
+            if (b1 && s1 != 0 && s1 != 3'b100 && s1 != current_piece) begin
                 search_mode <= 1;
                 current_piece <= s1;
                 next_piece <= s1;
                 last_piece_location <= 0;
-            end else if(b2 && (s2 != 0) && (s2 != 3'b100)) begin
+            end else if(b2 && s2 != 0 && s2 != 3'b100 && s2 != current_piece) begin
                 search_mode <= 1;
                 current_piece <= s2;
                 next_piece <= s2;
                 last_piece_location <= 1;
-            end else if(b3 && s3 != 0 && s3 != 3'b100) begin
+            end else if(b3 && s3 != 0 && s3 != 3'b100 && s3 != current_piece) begin
                 search_mode <= 1;
                 current_piece <= s3;
                 next_piece <= s3;
                 last_piece_location <= 2;
-            end else if(b4 && s4 != 0 && s4 != 3'b100) begin
+            end else if(b4 && s4 != 0 && s4 != 3'b100 && s4 != current_piece) begin
                 search_mode <= 1;
                 current_piece <= s4;
                 next_piece <= s4;
                 last_piece_location <= 3;
-            end else if(b5 && s5 != 0 && s5 != 3'b100) begin
+            end else if(b5 && s5 != 0 && s5 != 3'b100 && s5 != current_piece) begin
                 search_mode <= 1;
                 current_piece <= s5;
                 next_piece <= s5;
                 last_piece_location <= 4;
-            end else if(b6 && s6 != 0 && s6 != 3'b100) begin
+            end else if(b6 && s6 != 0 && s6 != 3'b100 && s6 != current_piece) begin
                 search_mode <= 1;
                 current_piece <= s6;
                 next_piece <= s6;
                 last_piece_location <= 5;
-            end else if(b7 && s7 != 0 && s7 != 3'b100) begin
+            end else if(b7 && s7 != 0 && s7 != 3'b100 && s7 != current_piece) begin
                 search_mode <= 1;
                 current_piece <= s7;
                 next_piece <= s7;
                 last_piece_location <= 6;
-            end else if(b8 && s8 != 0 && s8 != 3'b100) begin
+            end else if(b8 && s8 != 0 && s8 != 3'b100 && s8 != current_piece) begin
                 search_mode <= 1;
                 current_piece <= s8;
                 next_piece <= s8;
@@ -374,6 +374,7 @@ end
 logic [2:0] sq [0:7];
 logic       flash_next [0:7];
 logic       is_white_piece, is_black_piece; // Whose piece is being moved
+logic       blocked; //use instead of break in order to allow it to be simulated properly
 int         pos, i;
 
 always_comb begin
@@ -384,39 +385,47 @@ always_comb begin
         flash_next[i] = 1'b0;
     end
 
+    pos = 0;
+    is_white_piece = 1'b0;
+    is_black_piece = 1'b0;
+    blocked = 0;
+
     if (search_mode) begin
     pos = int'(last_piece_location);
     is_white_piece = (next_piece == 3'b001) || (next_piece == 3'b010) || (next_piece == 3'b011);
     is_black_piece = (next_piece == 3'b101) || (next_piece == 3'b110) || (next_piece == 3'b111);
     case (next_piece)
         3'b001, 3'b101: begin // White Rook, Black Rook
-                    for (i = 1; i < 8; i++) begin
-                        if (pos - i >= 0) begin
-                            if (sq[pos - i] == 3'b000 || sq[pos - i] == 3'b100) begin
+                blocked = 1'b0; // Scan left
+                for (i = 1; i < 8; i++) begin
+                    if (!blocked && (pos - i >= 0)) begin
+                        if (sq[pos - i] == 3'b000 || sq[pos - i] == 3'b100) begin
+                            flash_next[pos - i] = 1'b1;
+                        end else begin
+                            if ((is_white_piece && (sq[pos - i] >= 3'b101)) ||
+                                (is_black_piece && (sq[pos - i] >= 3'b001 && sq[pos - i] <= 3'b011))) begin
                                 flash_next[pos - i] = 1'b1;
-                            end else begin
-                                if ((is_white_piece && (sq[pos - i] >= 3'b101)) ||
-                                    (is_black_piece && (sq[pos - i] >= 3'b001 && sq[pos - i] <= 3'b011))) begin
-                                    flash_next[pos - i] = 1'b1;
-                                end
-                                break;
                             end
-                        end
-                    end
-                    for (i = 1; i < 8; i++) begin
-                        if (pos + i < 8) begin
-                            if (sq[pos + i] == 3'b000 || sq[pos + i] == 3'b100) begin
-                                flash_next[pos + i] = 1'b1;
-                            end else begin
-                                if ((is_white_piece && (sq[pos + i] >= 3'b101)) ||
-                                    (is_black_piece && (sq[pos + i] >= 3'b001 && sq[pos + i] <= 3'b011))) begin
-                                    flash_next[pos + i] = 1'b1;
-                                end
-                                break;
-                            end
+                            blocked = 1'b1;
                         end
                     end
                 end
+                // Scan right
+                blocked = 1'b0;
+                for (i = 1; i < 8; i++) begin
+                    if (!blocked && (pos + i < 8)) begin
+                        if (sq[pos + i] == 3'b000 || sq[pos + i] == 3'b100) begin
+                            flash_next[pos + i] = 1'b1;
+                        end else begin
+                            if ((is_white_piece && (sq[pos + i] >= 3'b101)) ||
+                                (is_black_piece && (sq[pos + i] >= 3'b001 && sq[pos + i] <= 3'b011))) begin
+                                flash_next[pos + i] = 1'b1;
+                            end
+                            blocked = 1'b1;
+                        end
+                    end
+                end
+            end
 
         3'b010, 3'b110: begin // White Knight, Black Knight (2 squares, jumps)
             if (pos - 2 >= 0) begin
@@ -469,7 +478,7 @@ module flopre #(parameter WIDTH = 8, parameter PIECEVALUE = 3'b000)
     input logic              enable,
     input  logic [WIDTH-1:0] d,
     output logic [WIDTH-1:0] q);
-always_ff @(posedge clk, posedge reset)
+always_ff @(negedge clk, posedge reset)
     if (reset)       q <= PIECEVALUE;
     else if(enable)  q <= d;
 endmodule

@@ -30,7 +30,7 @@ products/simple_comb_tb.vcd: \
 # label="1.02 Edit simple_comb.sv" type=".edit"
 simple_comb.sv.edit:
 
-# label="1.03 Simulate simple_comb.sv"
+# label="1.03 Simulate simple_comb.sv" -sv
 products/simple_comb.rtl.json: \
 	simple_comb.sv \
 

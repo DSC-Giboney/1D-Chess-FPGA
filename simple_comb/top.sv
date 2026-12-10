@@ -48,22 +48,24 @@ module top(
                         .leds(leds),
                         .keys(keys));
 
-    assign display0 = y?one:zero;
-    assign display1 = 8'b0110_1110;  // Lower case y (like)
-    assign display2 = c?one:zero;
-    assign display3 = 8'b0011_1001;
-    assign display4 = b?one:zero;
-    assign display5 = 8'b0111_1100;; // b
-    assign display6 = a?one:zero;
-    assign display7 = 8'b0111_0111;; // A
+    // assign display0 = y?one:zero;
+    // assign display1 = 8'b0110_1110;  // Lower case y (like)
+    // assign display2 = c?one:zero;
+    // assign display3 = 8'b0011_1001;
+    // assign display4 = b?one:zero;
+    // assign display5 = 8'b0111_1100;; // b
+    // assign display6 = a?one:zero;
+    // assign display7 = 8'b0111_0111;; // A
     assign leds = 0;
 
-    logic a = keys[6];
-    logic b = keys[4];
-    logic c = keys[2];
-    logic y;
+    // logic a = keys[6];
+    // logic b = keys[4];
+    // logic c = keys[2];
+    // logic y;
 
-    OneDchess OneDchess(
+    simple_comb simple_comb(
+        .clk(clock),
+        .reset(reset),
         .b1(keys[0]),
         .b2(keys[1]),
         .b3(keys[2]),
